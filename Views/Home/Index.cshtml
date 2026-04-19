@@ -1,0 +1,128 @@
+﻿@model IEnumerable<organizadorfinanceiro.Models.Gasto>
+
+<div class="header-pink text-center">
+    <h1 class="fw-bold">Minhas Finanças ✨</h1>
+    <p class="opacity-75">Controle simples, vida leve.</p>
+</div>
+
+<div class="container pt-3">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold" style="color: #4a4a4a;">Resumo do Mês</h2>
+        <p class="text-muted">Gerencie suas entradas e saídas com facilidade</p>
+    </div>
+
+<div class="container">
+    <!-- Cards de Resumo -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="glass-card p-4 text-center">
+                <small class="text-muted fw-bold">SALÁRIO RECEBIDO</small>
+                <h2 class="text-primary fw-bold mt-1">R$ @ViewBag.TotalSalario.ToString("N2")</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card p-4 text-center">
+                <small class="text-muted fw-bold">TOTAL GASTO</small>
+                <h2 class="text-danger fw-bold mt-1">R$ @ViewBag.TotalGastos.ToString("N2")</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card p-4 text-center" style="background: #f8f0ff;">
+                <small class="text-muted fw-bold">DISPONÍVEL/SOBRA</small>
+                <h2 class="fw-bold mt-1" style="color: #a18cd1;">R$ @ViewBag.Sobra.ToString("N2")</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de Progresso -->
+    <div class="glass-card p-4 mb-4">
+        <div class="d-flex justify-content-between mb-2 small fw-bold">
+            <span>Comprometimento do Salário</span>
+            <span>@ViewBag.PercentualGasto.ToString("N0")%</span>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" style="width: @ViewBag.PercentualGasto.ToString().Replace(",",".")%"></div>
+        </div>
+    </div>
+
+    <!-- Ações -->
+    <div class="d-flex justify-content-center gap-3 mb-5">
+        <button class="btn btn-main shadow" data-bs-toggle="modal" data-bs-target="#modalNovo">
+            + Novo Registro
+        </button>
+        <form asp-action="ZerarTudo" method="post" onsubmit="return confirm('Apagar todos os dados do mês?')">
+            <button class="btn btn-outline-secondary rounded-pill px-4">Zerar Tudo</button>
+        </form>
+    </div>
+
+    <!-- Tabela -->
+    <div class="glass-card overflow-hidden">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light">
+                <tr>
+                    <th class="ps-4">Descrição</th>
+                    <th>Categoria</th>
+                    <th>Tipo</th>
+                    <th class="text-end">Valor</th>
+                    <th class="text-center">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model) {
+                    <tr>
+                        <td class="ps-4 fw-bold">@item.Descricao</td>
+                        <td><span class="badge rounded-pill border text-dark bg-white">@item.Categoria</span></td>
+                        <td>
+                            <span class="badge @(item.Tipo == organizadorfinanceiro.Models.TipoMovimentacao.Entrada ? "badge-entrada" : "badge-saida")">
+                                @(item.Tipo == organizadorfinanceiro.Models.TipoMovimentacao.Entrada ? "Entrada" : "Saída")
+                            </span>
+                        </td>
+                        <td class="text-end fw-bold @(item.Tipo == organizadorfinanceiro.Models.TipoMovimentacao.Entrada ? "text-success" : "text-danger")">
+                            R$ @item.Valor.ToString("N2")
+                        </td>
+                        <td class="text-center">
+                            <form asp-action="Excluir" asp-route-id="@item.Id" method="post">
+                                <button class="btn btn-link text-muted p-0" onclick="return confirm('Excluir?')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalNovo" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0" style="border-radius: 25px;">
+            <form asp-action="Adicionar" method="post" class="p-4">
+                <h4 class="fw-bold mb-4 text-center">Novo Lançamento</h4>
+                <div class="mb-3">
+                    <label class="form-label fw-bold small">Tipo</label>
+                    <select name="Tipo" class="form-select">
+                        <option value="1">Entrada (Salário)</option>
+                        <option value="0">Saída (Gasto)</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold small">Descrição</label>
+                    <input name="Descricao" class="form-control" placeholder="Ex: Salário, Aluguel..." required />
+                </div>
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <label class="form-label fw-bold small">Valor</label>
+                        <input name="Valor" type="number" step="0.01" class="form-control" required />
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label class="form-label fw-bold small">Categoria</label>
+                        <select name="Categoria" class="form-select" asp-items="Html.GetEnumSelectList<organizadorfinanceiro.Models.CategoriaGasto>()"></select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-main w-100 mt-3">Salvar</button>
+            </form>
+        </div>
+    </div>
+</div>

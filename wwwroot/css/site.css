@@ -1,0 +1,67 @@
+:root {
+    --pink-light: #fff0f5;
+    --purple-soft: #f3e5f5;
+    --accent-purple: #a18cd1;
+    --accent-pink: #fbc2eb;
+}
+
+body {
+    /* Fundo Rosinha Claro Mesclando com Roxo Suave */
+    background: linear-gradient(135deg, #fff5f7 0%, #f3e8ff 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #5a5a5a;
+    margin: 0;
+}
+
+/* Navbar Minimalista Profissional */
+.navbar-brand {
+    font-size: 1.8rem;
+    letter-spacing: -1px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+/* Efeito de Vidro nos Cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 10px 30px rgba(161, 140, 209, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Botões com Degradê Rosa/Roxo */
+.btn-main {
+    background: linear-gradient(135deg, #fbc2eb 0%, #a18cd1 100%);
+    border: none;
+    color: white;
+    border-radius: 50px;
+    padding: 12px 35px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(161, 140, 209, 0.3);
+}
+
+.btn-main:hover {
+    filter: brightness(1.05);
+    color: white;
+}
+
+.progress {
+    height: 12px;
+    background: rgba(161, 140, 209, 0.1);
+    border-radius: 10px;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #fbc2eb 0%, #a18cd1 100%);
+}
+
+.badge-entrada { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+.badge-saida { background: #fff1f0; color: #cf1322; border: 1px solid #ffa39e; }

@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartWallet - Organizador</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm bg-transparent mb-3">
+            <div class="container justify-content-center">
+                <!-- Branding Minimalista -->
+                <a class="navbar-brand fw-bolder" asp-controller="Home" asp-action="Index" style="letter-spacing: -1px; font-size: 1.5rem;">
+                    <span style="color: #a18cd1;">Smart</span><span style="color: #fbc2eb;">Wallet</span>
+                    <i class="bi bi-wallet2 ms-2" style="color: #a18cd1;"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="pb-5">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
